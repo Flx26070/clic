@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <div>
+                <p style="color: var(--gray); text-transform: uppercase; margin-bottom: 10px;">✨ Découvre des sites insolites ✨</p>
+                <h1>RANDOM EXPLORER</h1>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="pointsVal">0</div>
+                    <div class="stat-label">Points</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="sitesVal">0</div>
+                    <div class="stat-label">Sites</div>
+                </div>
+            </div>
+
+            <button class="explore-btn" id="exploreBtn" onclick="explore()">EXPLORER</button>
+
+            <div class="badges-section">
+                <h3 style="text-align: center;">🏆 Badges</h3>
+                <div class="badges" id="badgesContainer"></div>
+            </div>
+
+            <p style="color: var(--gray); font-size: 0.9rem; text-align: center;">
+                🔗 Sélectionne des catégories et clique pour une surprise !
+            </p>
+        </div>
+
+        <div class="right">
+            <div>
+                <h2>📁 Catégories</h2>
+
+                <div class="category-group">
+                    <div class="category-title">🎮 Jeux</div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-jeux" class="category-check" data-cat="jeux" checked>
+                        <label for="cat-jeux">Jeux Web</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-jeux2" class="category-check" data-cat="jeux" checked>
+                        <label for="cat-jeux2">Arcade Rétro</label>
+                    </div>
+                </div>
+
+                <div class="category-group">
+                    <div class="category-title">🎨 Fun</div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-fun" class="category-check" data-cat="fun" checked>
+                        <label for="cat-fun">Blague Web</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-fun2" class="category-check" data-cat="fun" checked>
+                        <label for="cat-fun2">Simulateur</label>
+                    </div>
+                </div>
+
+                <div class="category-group">
+                    <div class="category-title">🎵 Musique</div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-mus" class="category-check" data-cat="musique" checked>
+                        <label for="cat-mus">Générateur</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-mus2" class="category-check" data-cat="musique" checked>
+                        <label for="cat-mus2">Viz. Interactive</label>
+                    </div>
+                </div>
+
+                <div class="category-group">
+                    <div class="category-title">💻 Technologie</div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-tech" class="category-check" data-cat="tech" checked>
+                        <label for="cat-tech">Outil Dev</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-tech2" class="category-check" data-cat="tech" checked>
+                        <label for="cat-tech2">Démo Web</label>
+                    </div>
+                </div>
+
+                <div class="category-group">
+                    <div class="category-title">📚 Apprentissage</div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-learn" class="category-check" data-cat="learning" checked>
+                        <label for="cat-learn">Tutoriel</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-learn2" class="category-check" data-cat="learning" checked>
+                        <label for="cat-learn2">Quiz</label>
+                    </div>
+                </div>
+
+                <div class="category-group">
+                    <div class="category-title">🤪 WTF / Insolite</div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-wtf" class="category-check" data-cat="wtf" checked>
+                        <label for="cat-wtf">Bizarre</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-wtf2" class="category-check" data-cat="wtf" checked>
+                        <label for="cat-wtf2">Étrange</label>
+                    </div>
+                </div>
+
+                <div class="category-group danger disabled" id="dangerGroup">
+                    <div class="category-title">⚠️ Zone Danger</div>
+                    <p style="font-size: 0.85rem; color: var(--gray); margin-bottom: 10px;">🔒 Déverrouillée après activation</p>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cat-danger" class="category-check" data-cat="danger" disabled>
+                        <label for="cat-danger">Sites Danger (+30 pts)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>🛒 Boutique</h2>
+                <div class="points-display">
+                    <div style="font-size: 0.8rem; color: rgba(255,255,255,0.8); text-transform: uppercase;">Tes Points</div>
+                    <div class="points-value" id="shopPoints">0</div>
+                </div>
+                <div id="shopContainer"></div>
+            </div>
+
+            <div class="section-title">
+                <h2>⚙️ Paramètres</h2>
+                <div class="setting-item">
+                    <div>
+                        <div style="font-weight: bold;">Autoriser Zone Danger</div>
+                        <div style="font-size: 0.8rem; color: var(--gray); margin-top: 5px;">Sites étranges & expérimentaux</div>
+                    </div>
+                    <div class="toggle-switch" id="dangerToggle" onclick="toggleDanger()"></div>
+                </div>
+                <button class="btn-reset" onclick="resetGame()">🔄 Réinitialiser</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="dangerWarningModal">
+        <div class="modal-content danger">
+            <div class="modal-title">⚠️ Zone Instable</div>
+            <div class="modal-text">Vous vous apprêtez à accéder à la catégorie Danger.</div>
+            <div class="modal-warning">
+                🚨 ATTENTION 🚨<br>
+                Certains sites peuvent être<br>
+                <strong>étranges, perturbants ou visuellement chaotiques</strong><br>
+                À utiliser à vos risques et périls !
+            </div>
+            <div class="modal-text">Vous gagnez <strong>+30 points</strong> par site Danger exploré.</div>
+            <div class="modal-buttons">
+                <button class="btn-modal btn-danger-confirm" onclick="confirmDanger()">CONTINUER 🔥</button>
+                <button class="btn-modal btn-cancel" onclick="closeModal('dangerWarningModal')">ANNULER</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="enableDangerModal">
+        <div class="modal-content danger">
+            <div class="modal-title">🔓 Débloquer Danger</div>
+            <div class="modal-text">Êtes-vous sûr(e) de vouloir activer la <strong>Zone Danger</strong> ?</div>
+            <div class="modal-warning">⚡ Cette action activera définitivement la catégorie Danger</div>
+            <div class="modal-buttons">
+                <button class="btn-modal btn-danger-confirm" onclick="confirmEnableDanger()">OUI 🔥</button>
+                <button class="btn-modal btn-cancel" onclick="closeModal('enableDangerModal')">NON</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
